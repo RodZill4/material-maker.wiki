@@ -1,0 +1,3224 @@
+{
+	"connections": [
+		{
+			"from": "invert",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 6
+		},
+		{
+			"from": "raymarching",
+			"from_port": 0,
+			"to": "buffer",
+			"to_port": 0
+		},
+		{
+			"from": "raymarching",
+			"from_port": 1,
+			"to": "buffer_2",
+			"to_port": 0
+		},
+		{
+			"from": "raymarching",
+			"from_port": 2,
+			"to": "buffer_3",
+			"to_port": 0
+		},
+		{
+			"from": "buffer",
+			"from_port": 0,
+			"to": "invert",
+			"to_port": 0
+		},
+		{
+			"from": "buffer_2",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "buffer_3",
+			"from_port": 0,
+			"to": "colorize",
+			"to_port": 0
+		},
+		{
+			"from": "colorize",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "buffer",
+			"from_port": 0,
+			"to": "tones_step",
+			"to_port": 0
+		},
+		{
+			"from": "buffer",
+			"from_port": 0,
+			"to": "tones",
+			"to_port": 0
+		},
+		{
+			"from": "tones",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 2
+		},
+		{
+			"from": "graph",
+			"from_port": 0,
+			"to": "sdf3d_translate_3_2",
+			"to_port": 0
+		},
+		{
+			"from": "sdf3d_translate_3_2",
+			"from_port": 0,
+			"to": "raymarching",
+			"to_port": 0
+		},
+		{
+			"from": "buffer",
+			"from_port": 0,
+			"to": "occlusion",
+			"to_port": 0
+		},
+		{
+			"from": "occlusion",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 5
+		}
+	],
+	"label": "Graph",
+	"longdesc": "",
+	"name": "105",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"nodes": [
+		{
+			"export_paths": {
+
+			},
+			"name": "Material",
+			"node_position": {
+				"x": 1142.710083,
+				"y": -164.619995
+			},
+			"parameters": {
+				"albedo_color": {
+					"a": 1,
+					"b": 1,
+					"g": 1,
+					"r": 1,
+					"type": "Color"
+				},
+				"ao": 1,
+				"depth_scale": 0.5,
+				"emission_energy": 0,
+				"flags_transparent": false,
+				"metallic": 0,
+				"normal": 1,
+				"roughness": 1,
+				"size": 11,
+				"sss": 0
+			},
+			"type": "material"
+		},
+		{
+			"connections": [
+				{
+					"from": "sdf3d_sphere",
+					"from_port": 0,
+					"to": "sdf3d_morph",
+					"to_port": 1
+				},
+				{
+					"from": "sdf3d_scale_3",
+					"from_port": 0,
+					"to": "sdf3d_repeat",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_morph",
+					"from_port": 0,
+					"to": "graph_3",
+					"to_port": 0
+				},
+				{
+					"from": "graph_3",
+					"from_port": 0,
+					"to": "sdf3d_scale_3",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_scale_2",
+					"from_port": 0,
+					"to": "sdf3d_repeat_2",
+					"to_port": 0
+				},
+				{
+					"from": "graph_2",
+					"from_port": 0,
+					"to": "sdf3d_scale_2",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_repeat_2",
+					"from_port": 0,
+					"to": "sdf3d_translate_3_8",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_repeat",
+					"from_port": 0,
+					"to": "sdf3d_boolean",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_translate_3_8",
+					"from_port": 0,
+					"to": "sdf3d_boolean",
+					"to_port": 1
+				},
+				{
+					"from": "sdf3d_morph",
+					"from_port": 0,
+					"to": "graph_2",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_scale_4",
+					"from_port": 0,
+					"to": "sdf3d_repeat_3",
+					"to_port": 0
+				},
+				{
+					"from": "graph_4",
+					"from_port": 0,
+					"to": "sdf3d_scale_4",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_repeat_3",
+					"from_port": 0,
+					"to": "sdf3d_translate_3_2",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_morph",
+					"from_port": 0,
+					"to": "graph_4",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_boolean",
+					"from_port": 0,
+					"to": "sdf3d_boolean_2",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_translate_3_2",
+					"from_port": 0,
+					"to": "sdf3d_boolean_2",
+					"to_port": 1
+				},
+				{
+					"from": "sdf3d_scale_5",
+					"from_port": 0,
+					"to": "sdf3d_repeat_4",
+					"to_port": 0
+				},
+				{
+					"from": "graph_5",
+					"from_port": 0,
+					"to": "sdf3d_scale_5",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_repeat_4",
+					"from_port": 0,
+					"to": "sdf3d_translate_3_3",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_morph",
+					"from_port": 0,
+					"to": "graph_5",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_boolean_2",
+					"from_port": 0,
+					"to": "sdf3d_boolean_3",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_translate_3_3",
+					"from_port": 0,
+					"to": "sdf3d_boolean_3",
+					"to_port": 1
+				},
+				{
+					"from": "sdf3d_torus",
+					"from_port": 0,
+					"to": "sdf3d_morph",
+					"to_port": 0
+				},
+				{
+					"from": "sdf3d_boolean_3",
+					"from_port": 0,
+					"to": "gen_outputs",
+					"to_port": 0
+				}
+			],
+			"label": "Graph",
+			"longdesc": "",
+			"name": "graph",
+			"node_position": {
+				"x": -684.098877,
+				"y": 50.48447
+			},
+			"nodes": [
+				{
+					"connections": [
+						{
+							"from": "graph_2",
+							"from_port": 0,
+							"to": "sdf3d_boolean_4",
+							"to_port": 0
+						},
+						{
+							"from": "graph_2",
+							"from_port": 1,
+							"to": "sdf3d_boolean_5",
+							"to_port": 1
+						},
+						{
+							"from": "sdf3d_boolean_5",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "sdf3d_boolean_4",
+							"to_port": 1
+						},
+						{
+							"from": "sdf3d_boolean_4",
+							"from_port": 0,
+							"to": "sdf3d_color",
+							"to_port": 0
+						},
+						{
+							"from": "sdf3d_color",
+							"from_port": 0,
+							"to": "sdf3d_boolean_5",
+							"to_port": 0
+						}
+					],
+					"label": "engraving_top",
+					"longdesc": "",
+					"name": "graph_5",
+					"node_position": {
+						"x": 866.467102,
+						"y": 913.888733
+					},
+					"nodes": [
+						{
+							"name": "sdf3d_boolean_4",
+							"node_position": {
+								"x": 804.5,
+								"y": 318
+							},
+							"parameters": {
+								"op": 1
+							},
+							"type": "sdf3d_boolean"
+						},
+						{
+							"name": "sdf3d_boolean_5",
+							"node_position": {
+								"x": 1137.5,
+								"y": 501
+							},
+							"parameters": {
+								"op": 0
+							},
+							"seed_value": 14190,
+							"type": "sdf3d_boolean"
+						},
+						{
+							"connections": [
+								{
+									"from": "sdf3d_translate_3_6",
+									"from_port": 0,
+									"to": "gen_outputs",
+									"to_port": 0
+								},
+								{
+									"from": "graph",
+									"from_port": 0,
+									"to": "sdf3d_color",
+									"to_port": 0
+								},
+								{
+									"from": "sdf3d_color",
+									"from_port": 0,
+									"to": "sdf3d_translate_3_7",
+									"to_port": 0
+								},
+								{
+									"from": "graph",
+									"from_port": 0,
+									"to": "sdf3d_translate_3_6",
+									"to_port": 0
+								},
+								{
+									"from": "sdf3d_translate_3_7",
+									"from_port": 0,
+									"to": "gen_outputs",
+									"to_port": 1
+								}
+							],
+							"label": "engraving",
+							"longdesc": "",
+							"name": "graph_2",
+							"node_position": {
+								"x": 538.788452,
+								"y": 654.346191
+							},
+							"nodes": [
+								{
+									"connections": [
+										{
+											"from": "sdf3d_box",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_box",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_3",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_translate_3_3",
+											"from_port": 0,
+											"to": "sdf3d_boolean",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_translate_3_2",
+											"from_port": 0,
+											"to": "sdf3d_boolean",
+											"to_port": 1
+										},
+										{
+											"from": "sdf3d_box_2",
+											"from_port": 0,
+											"to": "sdf3d_rotate_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_rotate_2",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_4",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_rotate_3",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_5",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_box_2",
+											"from_port": 0,
+											"to": "sdf3d_rotate_3",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_translate_3_4",
+											"from_port": 0,
+											"to": "sdf3d_boolean_2",
+											"to_port": 1
+										},
+										{
+											"from": "sdf3d_translate_3_5",
+											"from_port": 0,
+											"to": "sdf3d_boolean_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_boolean",
+											"from_port": 0,
+											"to": "sdf3d_boolean_3",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_boolean_2",
+											"from_port": 0,
+											"to": "sdf3d_boolean_3",
+											"to_port": 1
+										},
+										{
+											"from": "sdf3d_boolean_3",
+											"from_port": 0,
+											"to": "sdf3d_scale_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_scale_2",
+											"from_port": 0,
+											"to": "gen_outputs",
+											"to_port": 0
+										}
+									],
+									"label": "top",
+									"longdesc": "",
+									"name": "graph",
+									"node_position": {
+										"x": 272.653839,
+										"y": 696.384644
+									},
+									"nodes": [
+										{
+											"name": "gen_parameters",
+											"node_position": {
+												"x": 266.5,
+												"y": 477
+											},
+											"parameters": {
+												"param0": 0.77
+											},
+											"seed_value": -5940,
+											"type": "remote",
+											"widgets": [
+												{
+													"label": "scale",
+													"linked_widgets": [
+														{
+															"node": "sdf3d_scale_2",
+															"widget": "s"
+														}
+													],
+													"name": "param0",
+													"type": "linked_control"
+												}
+											]
+										},
+										{
+											"name": "sdf3d_translate_3_3",
+											"node_position": {
+												"x": -308.5,
+												"y": 411.5
+											},
+											"parameters": {
+												"x": -0.21,
+												"y": 0,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_box_2",
+											"node_position": {
+												"x": -613.5,
+												"y": 772
+											},
+											"parameters": {
+												"r": 0.02,
+												"sx": 0.03,
+												"sy": 0.17,
+												"sz": 0.08
+											},
+											"type": "sdf3d_box"
+										},
+										{
+											"name": "sdf3d_translate_3_2",
+											"node_position": {
+												"x": -336.5,
+												"y": 595
+											},
+											"parameters": {
+												"x": 0.21,
+												"y": 0,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_rotate_2",
+											"node_position": {
+												"x": -326.5,
+												"y": 888
+											},
+											"parameters": {
+												"ax": 0,
+												"ay": 0,
+												"az": -40
+											},
+											"type": "sdf3d_rotate"
+										},
+										{
+											"name": "sdf3d_translate_3_4",
+											"node_position": {
+												"x": -103.5,
+												"y": 884.5
+											},
+											"parameters": {
+												"x": -0.1,
+												"y": 0.1,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_translate_3_5",
+											"node_position": {
+												"x": -92,
+												"y": 759.75
+											},
+											"parameters": {
+												"x": 0.1,
+												"y": 0.1,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_rotate_3",
+											"node_position": {
+												"x": -315,
+												"y": 763.25
+											},
+											"parameters": {
+												"ax": 0,
+												"ay": 0,
+												"az": 40
+											},
+											"type": "sdf3d_rotate"
+										},
+										{
+											"name": "sdf3d_box",
+											"node_position": {
+												"x": -588.5,
+												"y": 443
+											},
+											"parameters": {
+												"r": 0.02,
+												"sx": 0.03,
+												"sy": 0.25,
+												"sz": 0.08
+											},
+											"type": "sdf3d_box"
+										},
+										{
+											"name": "sdf3d_boolean",
+											"node_position": {
+												"x": -28.5,
+												"y": 494
+											},
+											"parameters": {
+												"op": 0
+											},
+											"type": "sdf3d_boolean"
+										},
+										{
+											"name": "sdf3d_boolean_2",
+											"node_position": {
+												"x": 185.5,
+												"y": 759
+											},
+											"parameters": {
+												"op": 0
+											},
+											"type": "sdf3d_boolean"
+										},
+										{
+											"name": "sdf3d_boolean_3",
+											"node_position": {
+												"x": 216.5,
+												"y": 595
+											},
+											"parameters": {
+												"op": 0
+											},
+											"type": "sdf3d_boolean"
+										},
+										{
+											"name": "sdf3d_scale_2",
+											"node_position": {
+												"x": 402.5,
+												"y": 611
+											},
+											"parameters": {
+												"s": 0.77
+											},
+											"type": "sdf3d_scale"
+										},
+										{
+											"name": "gen_inputs",
+											"node_position": {
+												"x": -1048.5,
+												"y": 664.384644
+											},
+											"parameters": {
+
+											},
+											"ports": [
+
+											],
+											"type": "ios"
+										},
+										{
+											"name": "gen_outputs",
+											"node_position": {
+												"x": 702.5,
+												"y": 664.384644
+											},
+											"parameters": {
+
+											},
+											"ports": [
+												{
+													"group_size": 0,
+													"name": "port0",
+													"type": "sdf3dc"
+												}
+											],
+											"type": "ios"
+										}
+									],
+									"parameters": {
+										"param0": 0.77
+									},
+									"shortdesc": "",
+									"type": "graph"
+								},
+								{
+									"name": "sdf3d_color",
+									"node_position": {
+										"x": 523.5,
+										"y": 714
+									},
+									"parameters": {
+										"c": 0.76
+									},
+									"seed_value": 32842,
+									"type": "sdf3d_color"
+								},
+								{
+									"name": "sdf3d_translate_3_6",
+									"node_position": {
+										"x": 699.5,
+										"y": 558.5
+									},
+									"parameters": {
+										"x": 0,
+										"y": 0,
+										"z": 0.28
+									},
+									"seed_value": 5791,
+									"type": "sdf3d_translate"
+								},
+								{
+									"name": "sdf3d_translate_3_7",
+									"node_position": {
+										"x": 699.5,
+										"y": 684.5
+									},
+									"parameters": {
+										"x": 0,
+										"y": 0,
+										"z": 0.2
+									},
+									"type": "sdf3d_translate"
+								},
+								{
+									"name": "gen_inputs",
+									"node_position": {
+										"x": -27.346161,
+										"y": 663.346191
+									},
+									"parameters": {
+
+									},
+									"ports": [
+
+									],
+									"type": "ios"
+								},
+								{
+									"name": "gen_outputs",
+									"node_position": {
+										"x": 999.5,
+										"y": 663.346191
+									},
+									"parameters": {
+
+									},
+									"ports": [
+										{
+											"group_size": 0,
+											"name": "port0",
+											"type": "sdf3dc"
+										},
+										{
+											"group_size": 0,
+											"name": "port1",
+											"type": "sdf3dc"
+										}
+									],
+									"type": "ios"
+								},
+								{
+									"name": "gen_parameters",
+									"node_position": {
+										"x": 348.788452,
+										"y": 258.5
+									},
+									"parameters": {
+										"param0": 0.76
+									},
+									"type": "remote",
+									"widgets": [
+										{
+											"label": "color",
+											"linked_widgets": [
+												{
+													"node": "sdf3d_color",
+													"widget": "c"
+												}
+											],
+											"name": "param0",
+											"type": "linked_control"
+										}
+									]
+								}
+							],
+							"parameters": {
+								"param0": 0.76
+							},
+							"shortdesc": "",
+							"type": "graph"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 418.788452,
+								"y": 397.115387
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"group_size": 0,
+									"name": "port0",
+									"type": "sdf3dc"
+								}
+							],
+							"seed_value": 90032,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 1330.5,
+								"y": 467.115387
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"group_size": 0,
+									"name": "port0",
+									"type": "sdf3dc"
+								}
+							],
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 689.262878,
+								"y": 60
+							},
+							"parameters": {
+								"param0": 0.76,
+								"param1": 0.91
+							},
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "color",
+									"linked_widgets": [
+										{
+											"node": "graph_2",
+											"widget": "param0"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "color2",
+									"linked_widgets": [
+										{
+											"node": "sdf3d_color",
+											"widget": "c"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "sdf3d_color",
+							"node_position": {
+								"x": 922.223389,
+								"y": 443.846161
+							},
+							"parameters": {
+								"c": 0.91
+							},
+							"type": "sdf3d_color"
+						}
+					],
+					"parameters": {
+						"param0": 0.76,
+						"param1": 0.91
+					},
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"name": "sdf3d_repeat_3",
+					"node_position": {
+						"x": 1275.699463,
+						"y": 765.518799
+					},
+					"parameters": {
+						"r": 0.2,
+						"rx": 5,
+						"ry": 5
+					},
+					"type": "sdf3d_repeat"
+				},
+				{
+					"name": "sdf3d_repeat",
+					"node_position": {
+						"x": 1301.5,
+						"y": 469
+					},
+					"parameters": {
+						"r": 0.2,
+						"rx": 5,
+						"ry": 5
+					},
+					"type": "sdf3d_repeat"
+				},
+				{
+					"connections": [
+						{
+							"from": "graph_2",
+							"from_port": 0,
+							"to": "sdf3d_boolean_4",
+							"to_port": 0
+						},
+						{
+							"from": "graph_2",
+							"from_port": 1,
+							"to": "sdf3d_boolean_5",
+							"to_port": 1
+						},
+						{
+							"from": "sdf3d_boolean_5",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "sdf3d_boolean_4",
+							"to_port": 1
+						},
+						{
+							"from": "sdf3d_boolean_4",
+							"from_port": 0,
+							"to": "sdf3d_color",
+							"to_port": 0
+						},
+						{
+							"from": "sdf3d_color",
+							"from_port": 0,
+							"to": "sdf3d_boolean_5",
+							"to_port": 0
+						}
+					],
+					"label": "engraving_top",
+					"longdesc": "",
+					"name": "graph_3",
+					"node_position": {
+						"x": 872.557861,
+						"y": 458.351929
+					},
+					"nodes": [
+						{
+							"name": "sdf3d_boolean_4",
+							"node_position": {
+								"x": 804.5,
+								"y": 318
+							},
+							"parameters": {
+								"op": 1
+							},
+							"type": "sdf3d_boolean"
+						},
+						{
+							"name": "sdf3d_boolean_5",
+							"node_position": {
+								"x": 1137.5,
+								"y": 501
+							},
+							"parameters": {
+								"op": 0
+							},
+							"seed_value": 14190,
+							"type": "sdf3d_boolean"
+						},
+						{
+							"connections": [
+								{
+									"from": "sdf3d_translate_3_6",
+									"from_port": 0,
+									"to": "gen_outputs",
+									"to_port": 0
+								},
+								{
+									"from": "graph",
+									"from_port": 0,
+									"to": "sdf3d_color",
+									"to_port": 0
+								},
+								{
+									"from": "sdf3d_color",
+									"from_port": 0,
+									"to": "sdf3d_translate_3_7",
+									"to_port": 0
+								},
+								{
+									"from": "graph",
+									"from_port": 0,
+									"to": "sdf3d_translate_3_6",
+									"to_port": 0
+								},
+								{
+									"from": "sdf3d_translate_3_7",
+									"from_port": 0,
+									"to": "gen_outputs",
+									"to_port": 1
+								}
+							],
+							"label": "engraving",
+							"longdesc": "",
+							"name": "graph_2",
+							"node_position": {
+								"x": 538.788452,
+								"y": 654.346191
+							},
+							"nodes": [
+								{
+									"connections": [
+										{
+											"from": "sdf3d_box",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_box",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_3",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_translate_3_3",
+											"from_port": 0,
+											"to": "sdf3d_boolean",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_translate_3_2",
+											"from_port": 0,
+											"to": "sdf3d_boolean",
+											"to_port": 1
+										},
+										{
+											"from": "sdf3d_box_2",
+											"from_port": 0,
+											"to": "sdf3d_rotate_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_rotate_2",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_4",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_rotate_3",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_5",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_box_2",
+											"from_port": 0,
+											"to": "sdf3d_rotate_3",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_translate_3_4",
+											"from_port": 0,
+											"to": "sdf3d_boolean_2",
+											"to_port": 1
+										},
+										{
+											"from": "sdf3d_translate_3_5",
+											"from_port": 0,
+											"to": "sdf3d_boolean_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_boolean",
+											"from_port": 0,
+											"to": "sdf3d_boolean_3",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_boolean_2",
+											"from_port": 0,
+											"to": "sdf3d_boolean_3",
+											"to_port": 1
+										},
+										{
+											"from": "sdf3d_boolean_3",
+											"from_port": 0,
+											"to": "sdf3d_scale_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_scale_2",
+											"from_port": 0,
+											"to": "gen_outputs",
+											"to_port": 0
+										}
+									],
+									"label": "top",
+									"longdesc": "",
+									"name": "graph",
+									"node_position": {
+										"x": 272.653839,
+										"y": 696.384644
+									},
+									"nodes": [
+										{
+											"name": "gen_parameters",
+											"node_position": {
+												"x": 266.5,
+												"y": 477
+											},
+											"parameters": {
+												"param0": 0.77
+											},
+											"seed_value": -5940,
+											"type": "remote",
+											"widgets": [
+												{
+													"label": "scale",
+													"linked_widgets": [
+														{
+															"node": "sdf3d_scale_2",
+															"widget": "s"
+														}
+													],
+													"name": "param0",
+													"type": "linked_control"
+												}
+											]
+										},
+										{
+											"name": "sdf3d_translate_3_3",
+											"node_position": {
+												"x": -308.5,
+												"y": 411.5
+											},
+											"parameters": {
+												"x": -0.21,
+												"y": 0,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_box_2",
+											"node_position": {
+												"x": -613.5,
+												"y": 772
+											},
+											"parameters": {
+												"r": 0.02,
+												"sx": 0.03,
+												"sy": 0.17,
+												"sz": 0.08
+											},
+											"type": "sdf3d_box"
+										},
+										{
+											"name": "sdf3d_translate_3_2",
+											"node_position": {
+												"x": -336.5,
+												"y": 595
+											},
+											"parameters": {
+												"x": 0.21,
+												"y": 0,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_rotate_2",
+											"node_position": {
+												"x": -326.5,
+												"y": 888
+											},
+											"parameters": {
+												"ax": 0,
+												"ay": 0,
+												"az": -40
+											},
+											"type": "sdf3d_rotate"
+										},
+										{
+											"name": "sdf3d_translate_3_4",
+											"node_position": {
+												"x": -103.5,
+												"y": 884.5
+											},
+											"parameters": {
+												"x": -0.1,
+												"y": 0.1,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_translate_3_5",
+											"node_position": {
+												"x": -92,
+												"y": 759.75
+											},
+											"parameters": {
+												"x": 0.1,
+												"y": 0.1,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_rotate_3",
+											"node_position": {
+												"x": -315,
+												"y": 763.25
+											},
+											"parameters": {
+												"ax": 0,
+												"ay": 0,
+												"az": 40
+											},
+											"type": "sdf3d_rotate"
+										},
+										{
+											"name": "sdf3d_box",
+											"node_position": {
+												"x": -588.5,
+												"y": 443
+											},
+											"parameters": {
+												"r": 0.02,
+												"sx": 0.03,
+												"sy": 0.25,
+												"sz": 0.08
+											},
+											"type": "sdf3d_box"
+										},
+										{
+											"name": "sdf3d_boolean",
+											"node_position": {
+												"x": -28.5,
+												"y": 494
+											},
+											"parameters": {
+												"op": 0
+											},
+											"type": "sdf3d_boolean"
+										},
+										{
+											"name": "sdf3d_boolean_2",
+											"node_position": {
+												"x": 185.5,
+												"y": 759
+											},
+											"parameters": {
+												"op": 0
+											},
+											"type": "sdf3d_boolean"
+										},
+										{
+											"name": "sdf3d_boolean_3",
+											"node_position": {
+												"x": 216.5,
+												"y": 595
+											},
+											"parameters": {
+												"op": 0
+											},
+											"type": "sdf3d_boolean"
+										},
+										{
+											"name": "sdf3d_scale_2",
+											"node_position": {
+												"x": 402.5,
+												"y": 611
+											},
+											"parameters": {
+												"s": 0.77
+											},
+											"type": "sdf3d_scale"
+										},
+										{
+											"name": "gen_inputs",
+											"node_position": {
+												"x": -1048.5,
+												"y": 664.384644
+											},
+											"parameters": {
+
+											},
+											"ports": [
+
+											],
+											"type": "ios"
+										},
+										{
+											"name": "gen_outputs",
+											"node_position": {
+												"x": 702.5,
+												"y": 664.384644
+											},
+											"parameters": {
+
+											},
+											"ports": [
+												{
+													"group_size": 0,
+													"name": "port0",
+													"type": "sdf3dc"
+												}
+											],
+											"type": "ios"
+										}
+									],
+									"parameters": {
+										"param0": 0.77
+									},
+									"shortdesc": "",
+									"type": "graph"
+								},
+								{
+									"name": "sdf3d_color",
+									"node_position": {
+										"x": 523.5,
+										"y": 714
+									},
+									"parameters": {
+										"c": 0.5
+									},
+									"seed_value": 32842,
+									"type": "sdf3d_color"
+								},
+								{
+									"name": "sdf3d_translate_3_6",
+									"node_position": {
+										"x": 699.5,
+										"y": 558.5
+									},
+									"parameters": {
+										"x": 0,
+										"y": 0,
+										"z": 0.28
+									},
+									"seed_value": 5791,
+									"type": "sdf3d_translate"
+								},
+								{
+									"name": "sdf3d_translate_3_7",
+									"node_position": {
+										"x": 699.5,
+										"y": 684.5
+									},
+									"parameters": {
+										"x": 0,
+										"y": 0,
+										"z": 0.2
+									},
+									"type": "sdf3d_translate"
+								},
+								{
+									"name": "gen_inputs",
+									"node_position": {
+										"x": -27.346161,
+										"y": 663.346191
+									},
+									"parameters": {
+
+									},
+									"ports": [
+
+									],
+									"type": "ios"
+								},
+								{
+									"name": "gen_outputs",
+									"node_position": {
+										"x": 999.5,
+										"y": 663.346191
+									},
+									"parameters": {
+
+									},
+									"ports": [
+										{
+											"group_size": 0,
+											"name": "port0",
+											"type": "sdf3dc"
+										},
+										{
+											"group_size": 0,
+											"name": "port1",
+											"type": "sdf3dc"
+										}
+									],
+									"type": "ios"
+								},
+								{
+									"name": "gen_parameters",
+									"node_position": {
+										"x": 348.788452,
+										"y": 258.5
+									},
+									"parameters": {
+										"param0": 0.5
+									},
+									"type": "remote",
+									"widgets": [
+										{
+											"label": "color",
+											"linked_widgets": [
+												{
+													"node": "sdf3d_color",
+													"widget": "c"
+												}
+											],
+											"name": "param0",
+											"type": "linked_control"
+										}
+									]
+								}
+							],
+							"parameters": {
+								"param0": 0.5
+							},
+							"shortdesc": "",
+							"type": "graph"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 418.788452,
+								"y": 397.115387
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"group_size": 0,
+									"name": "port0",
+									"type": "sdf3dc"
+								}
+							],
+							"seed_value": 90032,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 1330.5,
+								"y": 467.115387
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"group_size": 0,
+									"name": "port0",
+									"type": "sdf3dc"
+								}
+							],
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 689.262878,
+								"y": 60
+							},
+							"parameters": {
+								"param0": 0.5,
+								"param1": 0.27
+							},
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "color",
+									"linked_widgets": [
+										{
+											"node": "graph_2",
+											"widget": "param0"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "color2",
+									"linked_widgets": [
+										{
+											"node": "sdf3d_color",
+											"widget": "c"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "sdf3d_color",
+							"node_position": {
+								"x": 922.223389,
+								"y": 443.846161
+							},
+							"parameters": {
+								"c": 0.27
+							},
+							"type": "sdf3d_color"
+						}
+					],
+					"parameters": {
+						"param0": 0.5,
+						"param1": 0.27
+					},
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"name": "sdf3d_scale_3",
+					"node_position": {
+						"x": 1113.5,
+						"y": 471
+					},
+					"parameters": {
+						"s": 0.11
+					},
+					"type": "sdf3d_scale"
+				},
+				{
+					"name": "sdf3d_translate_3_8",
+					"node_position": {
+						"x": 1526.97998,
+						"y": 551.919983
+					},
+					"parameters": {
+						"x": 0.08,
+						"y": 0.08,
+						"z": 0.03
+					},
+					"type": "sdf3d_translate"
+				},
+				{
+					"name": "sdf3d_repeat_2",
+					"node_position": {
+						"x": 1305.557861,
+						"y": 605.851929
+					},
+					"parameters": {
+						"r": 0.2,
+						"rx": 5,
+						"ry": 5
+					},
+					"type": "sdf3d_repeat"
+				},
+				{
+					"name": "sdf3d_scale_2",
+					"node_position": {
+						"x": 1117.557861,
+						"y": 607.851929
+					},
+					"parameters": {
+						"s": 0.11
+					},
+					"type": "sdf3d_scale"
+				},
+				{
+					"connections": [
+						{
+							"from": "graph_2",
+							"from_port": 0,
+							"to": "sdf3d_boolean_4",
+							"to_port": 0
+						},
+						{
+							"from": "graph_2",
+							"from_port": 1,
+							"to": "sdf3d_boolean_5",
+							"to_port": 1
+						},
+						{
+							"from": "sdf3d_boolean_5",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "sdf3d_boolean_4",
+							"to_port": 1
+						},
+						{
+							"from": "sdf3d_boolean_4",
+							"from_port": 0,
+							"to": "sdf3d_color",
+							"to_port": 0
+						},
+						{
+							"from": "sdf3d_color",
+							"from_port": 0,
+							"to": "sdf3d_boolean_5",
+							"to_port": 0
+						}
+					],
+					"label": "engraving_top",
+					"longdesc": "",
+					"name": "graph_2",
+					"node_position": {
+						"x": 888.157837,
+						"y": 600.451904
+					},
+					"nodes": [
+						{
+							"name": "sdf3d_boolean_4",
+							"node_position": {
+								"x": 804.5,
+								"y": 318
+							},
+							"parameters": {
+								"op": 1
+							},
+							"type": "sdf3d_boolean"
+						},
+						{
+							"name": "sdf3d_boolean_5",
+							"node_position": {
+								"x": 1137.5,
+								"y": 501
+							},
+							"parameters": {
+								"op": 0
+							},
+							"seed_value": 14190,
+							"type": "sdf3d_boolean"
+						},
+						{
+							"connections": [
+								{
+									"from": "sdf3d_translate_3_6",
+									"from_port": 0,
+									"to": "gen_outputs",
+									"to_port": 0
+								},
+								{
+									"from": "graph",
+									"from_port": 0,
+									"to": "sdf3d_color",
+									"to_port": 0
+								},
+								{
+									"from": "sdf3d_color",
+									"from_port": 0,
+									"to": "sdf3d_translate_3_7",
+									"to_port": 0
+								},
+								{
+									"from": "graph",
+									"from_port": 0,
+									"to": "sdf3d_translate_3_6",
+									"to_port": 0
+								},
+								{
+									"from": "sdf3d_translate_3_7",
+									"from_port": 0,
+									"to": "gen_outputs",
+									"to_port": 1
+								}
+							],
+							"label": "engraving",
+							"longdesc": "",
+							"name": "graph_2",
+							"node_position": {
+								"x": 538.788452,
+								"y": 654.346191
+							},
+							"nodes": [
+								{
+									"connections": [
+										{
+											"from": "sdf3d_box",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_box",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_3",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_translate_3_3",
+											"from_port": 0,
+											"to": "sdf3d_boolean",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_translate_3_2",
+											"from_port": 0,
+											"to": "sdf3d_boolean",
+											"to_port": 1
+										},
+										{
+											"from": "sdf3d_box_2",
+											"from_port": 0,
+											"to": "sdf3d_rotate_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_rotate_2",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_4",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_rotate_3",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_5",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_box_2",
+											"from_port": 0,
+											"to": "sdf3d_rotate_3",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_translate_3_4",
+											"from_port": 0,
+											"to": "sdf3d_boolean_2",
+											"to_port": 1
+										},
+										{
+											"from": "sdf3d_translate_3_5",
+											"from_port": 0,
+											"to": "sdf3d_boolean_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_boolean",
+											"from_port": 0,
+											"to": "sdf3d_boolean_3",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_boolean_2",
+											"from_port": 0,
+											"to": "sdf3d_boolean_3",
+											"to_port": 1
+										},
+										{
+											"from": "sdf3d_boolean_3",
+											"from_port": 0,
+											"to": "sdf3d_scale_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_scale_2",
+											"from_port": 0,
+											"to": "gen_outputs",
+											"to_port": 0
+										}
+									],
+									"label": "top",
+									"longdesc": "",
+									"name": "graph",
+									"node_position": {
+										"x": 272.653839,
+										"y": 696.384644
+									},
+									"nodes": [
+										{
+											"name": "gen_parameters",
+											"node_position": {
+												"x": 266.5,
+												"y": 477
+											},
+											"parameters": {
+												"param0": 0.77
+											},
+											"seed_value": -5940,
+											"type": "remote",
+											"widgets": [
+												{
+													"label": "scale",
+													"linked_widgets": [
+														{
+															"node": "sdf3d_scale_2",
+															"widget": "s"
+														}
+													],
+													"name": "param0",
+													"type": "linked_control"
+												}
+											]
+										},
+										{
+											"name": "sdf3d_translate_3_3",
+											"node_position": {
+												"x": -308.5,
+												"y": 411.5
+											},
+											"parameters": {
+												"x": -0.21,
+												"y": 0,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_box_2",
+											"node_position": {
+												"x": -613.5,
+												"y": 772
+											},
+											"parameters": {
+												"r": 0.02,
+												"sx": 0.03,
+												"sy": 0.17,
+												"sz": 0.08
+											},
+											"type": "sdf3d_box"
+										},
+										{
+											"name": "sdf3d_translate_3_2",
+											"node_position": {
+												"x": -336.5,
+												"y": 595
+											},
+											"parameters": {
+												"x": 0.21,
+												"y": 0,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_rotate_2",
+											"node_position": {
+												"x": -326.5,
+												"y": 888
+											},
+											"parameters": {
+												"ax": 0,
+												"ay": 0,
+												"az": -40
+											},
+											"type": "sdf3d_rotate"
+										},
+										{
+											"name": "sdf3d_translate_3_4",
+											"node_position": {
+												"x": -103.5,
+												"y": 884.5
+											},
+											"parameters": {
+												"x": -0.1,
+												"y": 0.1,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_translate_3_5",
+											"node_position": {
+												"x": -92,
+												"y": 759.75
+											},
+											"parameters": {
+												"x": 0.1,
+												"y": 0.1,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_rotate_3",
+											"node_position": {
+												"x": -315,
+												"y": 763.25
+											},
+											"parameters": {
+												"ax": 0,
+												"ay": 0,
+												"az": 40
+											},
+											"type": "sdf3d_rotate"
+										},
+										{
+											"name": "sdf3d_box",
+											"node_position": {
+												"x": -588.5,
+												"y": 443
+											},
+											"parameters": {
+												"r": 0.02,
+												"sx": 0.03,
+												"sy": 0.25,
+												"sz": 0.08
+											},
+											"type": "sdf3d_box"
+										},
+										{
+											"name": "sdf3d_boolean",
+											"node_position": {
+												"x": -28.5,
+												"y": 494
+											},
+											"parameters": {
+												"op": 0
+											},
+											"type": "sdf3d_boolean"
+										},
+										{
+											"name": "sdf3d_boolean_2",
+											"node_position": {
+												"x": 185.5,
+												"y": 759
+											},
+											"parameters": {
+												"op": 0
+											},
+											"type": "sdf3d_boolean"
+										},
+										{
+											"name": "sdf3d_boolean_3",
+											"node_position": {
+												"x": 216.5,
+												"y": 595
+											},
+											"parameters": {
+												"op": 0
+											},
+											"type": "sdf3d_boolean"
+										},
+										{
+											"name": "sdf3d_scale_2",
+											"node_position": {
+												"x": 402.5,
+												"y": 611
+											},
+											"parameters": {
+												"s": 0.77
+											},
+											"type": "sdf3d_scale"
+										},
+										{
+											"name": "gen_inputs",
+											"node_position": {
+												"x": -1048.5,
+												"y": 664.384644
+											},
+											"parameters": {
+
+											},
+											"ports": [
+
+											],
+											"type": "ios"
+										},
+										{
+											"name": "gen_outputs",
+											"node_position": {
+												"x": 702.5,
+												"y": 664.384644
+											},
+											"parameters": {
+
+											},
+											"ports": [
+												{
+													"group_size": 0,
+													"name": "port0",
+													"type": "sdf3dc"
+												}
+											],
+											"type": "ios"
+										}
+									],
+									"parameters": {
+										"param0": 0.77
+									},
+									"shortdesc": "",
+									"type": "graph"
+								},
+								{
+									"name": "sdf3d_color",
+									"node_position": {
+										"x": 523.5,
+										"y": 714
+									},
+									"parameters": {
+										"c": 0.9
+									},
+									"seed_value": 32842,
+									"type": "sdf3d_color"
+								},
+								{
+									"name": "sdf3d_translate_3_6",
+									"node_position": {
+										"x": 699.5,
+										"y": 558.5
+									},
+									"parameters": {
+										"x": 0,
+										"y": 0,
+										"z": 0.28
+									},
+									"seed_value": 5791,
+									"type": "sdf3d_translate"
+								},
+								{
+									"name": "sdf3d_translate_3_7",
+									"node_position": {
+										"x": 699.5,
+										"y": 684.5
+									},
+									"parameters": {
+										"x": 0,
+										"y": 0,
+										"z": 0.2
+									},
+									"type": "sdf3d_translate"
+								},
+								{
+									"name": "gen_inputs",
+									"node_position": {
+										"x": -27.346161,
+										"y": 663.346191
+									},
+									"parameters": {
+
+									},
+									"ports": [
+
+									],
+									"type": "ios"
+								},
+								{
+									"name": "gen_outputs",
+									"node_position": {
+										"x": 999.5,
+										"y": 663.346191
+									},
+									"parameters": {
+
+									},
+									"ports": [
+										{
+											"group_size": 0,
+											"name": "port0",
+											"type": "sdf3dc"
+										},
+										{
+											"group_size": 0,
+											"name": "port1",
+											"type": "sdf3dc"
+										}
+									],
+									"type": "ios"
+								},
+								{
+									"name": "gen_parameters",
+									"node_position": {
+										"x": 348.788452,
+										"y": 258.5
+									},
+									"parameters": {
+										"param0": 0.9
+									},
+									"type": "remote",
+									"widgets": [
+										{
+											"label": "color",
+											"linked_widgets": [
+												{
+													"node": "sdf3d_color",
+													"widget": "c"
+												}
+											],
+											"name": "param0",
+											"type": "linked_control"
+										}
+									]
+								}
+							],
+							"parameters": {
+								"param0": 0.9
+							},
+							"shortdesc": "",
+							"type": "graph"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 418.788452,
+								"y": 397.115387
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"group_size": 0,
+									"name": "port0",
+									"type": "sdf3dc"
+								}
+							],
+							"seed_value": 90032,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 1330.5,
+								"y": 467.115387
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"group_size": 0,
+									"name": "port0",
+									"type": "sdf3dc"
+								}
+							],
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 689.262878,
+								"y": 60
+							},
+							"parameters": {
+								"param0": 0.9,
+								"param1": 0.2
+							},
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "color",
+									"linked_widgets": [
+										{
+											"node": "graph_2",
+											"widget": "param0"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "color2",
+									"linked_widgets": [
+										{
+											"node": "sdf3d_color",
+											"widget": "c"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "sdf3d_color",
+							"node_position": {
+								"x": 922.223389,
+								"y": 443.846161
+							},
+							"parameters": {
+								"c": 0.2
+							},
+							"type": "sdf3d_color"
+						}
+					],
+					"parameters": {
+						"param0": 0.9,
+						"param1": 0.2
+					},
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"name": "sdf3d_scale_4",
+					"node_position": {
+						"x": 1087.699463,
+						"y": 767.518799
+					},
+					"parameters": {
+						"s": 0.11
+					},
+					"type": "sdf3d_scale"
+				},
+				{
+					"name": "sdf3d_boolean",
+					"node_position": {
+						"x": 1747.557861,
+						"y": 521.851929
+					},
+					"parameters": {
+						"op": 0
+					},
+					"type": "sdf3d_boolean"
+				},
+				{
+					"name": "sdf3d_translate_3_2",
+					"node_position": {
+						"x": 1532.21167,
+						"y": 721.266846
+					},
+					"parameters": {
+						"x": 0.18,
+						"y": 0.11,
+						"z": 0.04
+					},
+					"type": "sdf3d_translate"
+				},
+				{
+					"connections": [
+						{
+							"from": "graph_2",
+							"from_port": 0,
+							"to": "sdf3d_boolean_4",
+							"to_port": 0
+						},
+						{
+							"from": "graph_2",
+							"from_port": 1,
+							"to": "sdf3d_boolean_5",
+							"to_port": 1
+						},
+						{
+							"from": "sdf3d_boolean_5",
+							"from_port": 0,
+							"to": "gen_outputs",
+							"to_port": 0
+						},
+						{
+							"from": "gen_inputs",
+							"from_port": 0,
+							"to": "sdf3d_boolean_4",
+							"to_port": 1
+						},
+						{
+							"from": "sdf3d_boolean_4",
+							"from_port": 0,
+							"to": "sdf3d_color",
+							"to_port": 0
+						},
+						{
+							"from": "sdf3d_color",
+							"from_port": 0,
+							"to": "sdf3d_boolean_5",
+							"to_port": 0
+						}
+					],
+					"label": "engraving_top",
+					"longdesc": "",
+					"name": "graph_4",
+					"node_position": {
+						"x": 858.299438,
+						"y": 760.118774
+					},
+					"nodes": [
+						{
+							"name": "sdf3d_boolean_4",
+							"node_position": {
+								"x": 804.5,
+								"y": 318
+							},
+							"parameters": {
+								"op": 1
+							},
+							"type": "sdf3d_boolean"
+						},
+						{
+							"name": "sdf3d_boolean_5",
+							"node_position": {
+								"x": 1137.5,
+								"y": 501
+							},
+							"parameters": {
+								"op": 0
+							},
+							"seed_value": 14190,
+							"type": "sdf3d_boolean"
+						},
+						{
+							"connections": [
+								{
+									"from": "sdf3d_translate_3_6",
+									"from_port": 0,
+									"to": "gen_outputs",
+									"to_port": 0
+								},
+								{
+									"from": "graph",
+									"from_port": 0,
+									"to": "sdf3d_color",
+									"to_port": 0
+								},
+								{
+									"from": "sdf3d_color",
+									"from_port": 0,
+									"to": "sdf3d_translate_3_7",
+									"to_port": 0
+								},
+								{
+									"from": "graph",
+									"from_port": 0,
+									"to": "sdf3d_translate_3_6",
+									"to_port": 0
+								},
+								{
+									"from": "sdf3d_translate_3_7",
+									"from_port": 0,
+									"to": "gen_outputs",
+									"to_port": 1
+								}
+							],
+							"label": "engraving",
+							"longdesc": "",
+							"name": "graph_2",
+							"node_position": {
+								"x": 538.788452,
+								"y": 654.346191
+							},
+							"nodes": [
+								{
+									"connections": [
+										{
+											"from": "sdf3d_box",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_box",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_3",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_translate_3_3",
+											"from_port": 0,
+											"to": "sdf3d_boolean",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_translate_3_2",
+											"from_port": 0,
+											"to": "sdf3d_boolean",
+											"to_port": 1
+										},
+										{
+											"from": "sdf3d_box_2",
+											"from_port": 0,
+											"to": "sdf3d_rotate_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_rotate_2",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_4",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_rotate_3",
+											"from_port": 0,
+											"to": "sdf3d_translate_3_5",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_box_2",
+											"from_port": 0,
+											"to": "sdf3d_rotate_3",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_translate_3_4",
+											"from_port": 0,
+											"to": "sdf3d_boolean_2",
+											"to_port": 1
+										},
+										{
+											"from": "sdf3d_translate_3_5",
+											"from_port": 0,
+											"to": "sdf3d_boolean_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_boolean",
+											"from_port": 0,
+											"to": "sdf3d_boolean_3",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_boolean_2",
+											"from_port": 0,
+											"to": "sdf3d_boolean_3",
+											"to_port": 1
+										},
+										{
+											"from": "sdf3d_boolean_3",
+											"from_port": 0,
+											"to": "sdf3d_scale_2",
+											"to_port": 0
+										},
+										{
+											"from": "sdf3d_scale_2",
+											"from_port": 0,
+											"to": "gen_outputs",
+											"to_port": 0
+										}
+									],
+									"label": "top",
+									"longdesc": "",
+									"name": "graph",
+									"node_position": {
+										"x": 272.653839,
+										"y": 696.384644
+									},
+									"nodes": [
+										{
+											"name": "gen_parameters",
+											"node_position": {
+												"x": 266.5,
+												"y": 477
+											},
+											"parameters": {
+												"param0": 0.77
+											},
+											"seed_value": -5940,
+											"type": "remote",
+											"widgets": [
+												{
+													"label": "scale",
+													"linked_widgets": [
+														{
+															"node": "sdf3d_scale_2",
+															"widget": "s"
+														}
+													],
+													"name": "param0",
+													"type": "linked_control"
+												}
+											]
+										},
+										{
+											"name": "sdf3d_translate_3_3",
+											"node_position": {
+												"x": -308.5,
+												"y": 411.5
+											},
+											"parameters": {
+												"x": -0.21,
+												"y": 0,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_box_2",
+											"node_position": {
+												"x": -613.5,
+												"y": 772
+											},
+											"parameters": {
+												"r": 0.02,
+												"sx": 0.03,
+												"sy": 0.17,
+												"sz": 0.08
+											},
+											"type": "sdf3d_box"
+										},
+										{
+											"name": "sdf3d_translate_3_2",
+											"node_position": {
+												"x": -336.5,
+												"y": 595
+											},
+											"parameters": {
+												"x": 0.21,
+												"y": 0,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_rotate_2",
+											"node_position": {
+												"x": -326.5,
+												"y": 888
+											},
+											"parameters": {
+												"ax": 0,
+												"ay": 0,
+												"az": -40
+											},
+											"type": "sdf3d_rotate"
+										},
+										{
+											"name": "sdf3d_translate_3_4",
+											"node_position": {
+												"x": -103.5,
+												"y": 884.5
+											},
+											"parameters": {
+												"x": -0.1,
+												"y": 0.1,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_translate_3_5",
+											"node_position": {
+												"x": -92,
+												"y": 759.75
+											},
+											"parameters": {
+												"x": 0.1,
+												"y": 0.1,
+												"z": 0
+											},
+											"type": "sdf3d_translate"
+										},
+										{
+											"name": "sdf3d_rotate_3",
+											"node_position": {
+												"x": -315,
+												"y": 763.25
+											},
+											"parameters": {
+												"ax": 0,
+												"ay": 0,
+												"az": 40
+											},
+											"type": "sdf3d_rotate"
+										},
+										{
+											"name": "sdf3d_box",
+											"node_position": {
+												"x": -588.5,
+												"y": 443
+											},
+											"parameters": {
+												"r": 0.02,
+												"sx": 0.03,
+												"sy": 0.25,
+												"sz": 0.08
+											},
+											"type": "sdf3d_box"
+										},
+										{
+											"name": "sdf3d_boolean",
+											"node_position": {
+												"x": -28.5,
+												"y": 494
+											},
+											"parameters": {
+												"op": 0
+											},
+											"type": "sdf3d_boolean"
+										},
+										{
+											"name": "sdf3d_boolean_2",
+											"node_position": {
+												"x": 185.5,
+												"y": 759
+											},
+											"parameters": {
+												"op": 0
+											},
+											"type": "sdf3d_boolean"
+										},
+										{
+											"name": "sdf3d_boolean_3",
+											"node_position": {
+												"x": 216.5,
+												"y": 595
+											},
+											"parameters": {
+												"op": 0
+											},
+											"type": "sdf3d_boolean"
+										},
+										{
+											"name": "sdf3d_scale_2",
+											"node_position": {
+												"x": 402.5,
+												"y": 611
+											},
+											"parameters": {
+												"s": 0.77
+											},
+											"type": "sdf3d_scale"
+										},
+										{
+											"name": "gen_inputs",
+											"node_position": {
+												"x": -1048.5,
+												"y": 664.384644
+											},
+											"parameters": {
+
+											},
+											"ports": [
+
+											],
+											"type": "ios"
+										},
+										{
+											"name": "gen_outputs",
+											"node_position": {
+												"x": 702.5,
+												"y": 664.384644
+											},
+											"parameters": {
+
+											},
+											"ports": [
+												{
+													"group_size": 0,
+													"name": "port0",
+													"type": "sdf3dc"
+												}
+											],
+											"type": "ios"
+										}
+									],
+									"parameters": {
+										"param0": 0.77
+									},
+									"shortdesc": "",
+									"type": "graph"
+								},
+								{
+									"name": "sdf3d_color",
+									"node_position": {
+										"x": 523.5,
+										"y": 714
+									},
+									"parameters": {
+										"c": 0.2
+									},
+									"seed_value": 32842,
+									"type": "sdf3d_color"
+								},
+								{
+									"name": "sdf3d_translate_3_6",
+									"node_position": {
+										"x": 699.5,
+										"y": 558.5
+									},
+									"parameters": {
+										"x": 0,
+										"y": 0,
+										"z": 0.28
+									},
+									"seed_value": 5791,
+									"type": "sdf3d_translate"
+								},
+								{
+									"name": "sdf3d_translate_3_7",
+									"node_position": {
+										"x": 699.5,
+										"y": 684.5
+									},
+									"parameters": {
+										"x": 0,
+										"y": 0,
+										"z": 0.2
+									},
+									"type": "sdf3d_translate"
+								},
+								{
+									"name": "gen_inputs",
+									"node_position": {
+										"x": -27.346161,
+										"y": 663.346191
+									},
+									"parameters": {
+
+									},
+									"ports": [
+
+									],
+									"type": "ios"
+								},
+								{
+									"name": "gen_outputs",
+									"node_position": {
+										"x": 999.5,
+										"y": 663.346191
+									},
+									"parameters": {
+
+									},
+									"ports": [
+										{
+											"group_size": 0,
+											"name": "port0",
+											"type": "sdf3dc"
+										},
+										{
+											"group_size": 0,
+											"name": "port1",
+											"type": "sdf3dc"
+										}
+									],
+									"type": "ios"
+								},
+								{
+									"name": "gen_parameters",
+									"node_position": {
+										"x": 348.788452,
+										"y": 258.5
+									},
+									"parameters": {
+										"param0": 0.2
+									},
+									"type": "remote",
+									"widgets": [
+										{
+											"label": "color",
+											"linked_widgets": [
+												{
+													"node": "sdf3d_color",
+													"widget": "c"
+												}
+											],
+											"name": "param0",
+											"type": "linked_control"
+										}
+									]
+								}
+							],
+							"parameters": {
+								"param0": 0.2
+							},
+							"shortdesc": "",
+							"type": "graph"
+						},
+						{
+							"name": "gen_inputs",
+							"node_position": {
+								"x": 418.788452,
+								"y": 397.115387
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"group_size": 0,
+									"name": "port0",
+									"type": "sdf3dc"
+								}
+							],
+							"seed_value": 90032,
+							"type": "ios"
+						},
+						{
+							"name": "gen_outputs",
+							"node_position": {
+								"x": 1330.5,
+								"y": 467.115387
+							},
+							"parameters": {
+
+							},
+							"ports": [
+								{
+									"group_size": 0,
+									"name": "port0",
+									"type": "sdf3dc"
+								}
+							],
+							"type": "ios"
+						},
+						{
+							"name": "gen_parameters",
+							"node_position": {
+								"x": 689.262878,
+								"y": 60
+							},
+							"parameters": {
+								"param0": 0.2,
+								"param1": 0.57
+							},
+							"type": "remote",
+							"widgets": [
+								{
+									"label": "color",
+									"linked_widgets": [
+										{
+											"node": "graph_2",
+											"widget": "param0"
+										}
+									],
+									"name": "param0",
+									"type": "linked_control"
+								},
+								{
+									"label": "color2",
+									"linked_widgets": [
+										{
+											"node": "sdf3d_color",
+											"widget": "c"
+										}
+									],
+									"name": "param1",
+									"type": "linked_control"
+								}
+							]
+						},
+						{
+							"name": "sdf3d_color",
+							"node_position": {
+								"x": 922.223389,
+								"y": 443.846161
+							},
+							"parameters": {
+								"c": 0.57
+							},
+							"type": "sdf3d_color"
+						}
+					],
+					"parameters": {
+						"param0": 0.2,
+						"param1": 0.57
+					},
+					"shortdesc": "",
+					"type": "graph"
+				},
+				{
+					"name": "sdf3d_boolean_2",
+					"node_position": {
+						"x": 1857.944946,
+						"y": 680.930847
+					},
+					"parameters": {
+						"op": 0
+					},
+					"type": "sdf3d_boolean"
+				},
+				{
+					"name": "sdf3d_repeat_4",
+					"node_position": {
+						"x": 1292.337036,
+						"y": 939.858765
+					},
+					"parameters": {
+						"r": 0.2,
+						"rx": 5,
+						"ry": 5
+					},
+					"type": "sdf3d_repeat"
+				},
+				{
+					"name": "sdf3d_scale_5",
+					"node_position": {
+						"x": 1077.717041,
+						"y": 964.848755
+					},
+					"parameters": {
+						"s": 0.11
+					},
+					"type": "sdf3d_scale"
+				},
+				{
+					"name": "sdf3d_boolean_3",
+					"node_position": {
+						"x": 2029.765015,
+						"y": 860.010803
+					},
+					"parameters": {
+						"op": 0
+					},
+					"type": "sdf3d_boolean"
+				},
+				{
+					"name": "sdf3d_translate_3_3",
+					"node_position": {
+						"x": 1631.129272,
+						"y": 887.13678
+					},
+					"parameters": {
+						"x": 0.29,
+						"y": 0.18,
+						"z": 0
+					},
+					"type": "sdf3d_translate"
+				},
+				{
+					"name": "sdf3d_morph",
+					"node_position": {
+						"x": 697.679993,
+						"y": 666.190002
+					},
+					"parameters": {
+						"amount": 0.68
+					},
+					"type": "sdf3d_morph"
+				},
+				{
+					"name": "sdf3d_torus",
+					"node_position": {
+						"x": 507.110016,
+						"y": 575.02002
+					},
+					"parameters": {
+						"R": 0.3,
+						"axis": 2,
+						"r": 0.15
+					},
+					"type": "sdf3d_torus"
+				},
+				{
+					"name": "sdf3d_sphere",
+					"node_position": {
+						"x": 523.079956,
+						"y": 691.349976
+					},
+					"parameters": {
+						"r": 0.4
+					},
+					"type": "sdf3d_sphere"
+				},
+				{
+					"name": "gen_inputs",
+					"node_position": {
+						"x": 207.110016,
+						"y": 736.554504
+					},
+					"parameters": {
+
+					},
+					"ports": [
+
+					],
+					"type": "ios"
+				},
+				{
+					"name": "gen_outputs",
+					"node_position": {
+						"x": 2450.764648,
+						"y": 736.554504
+					},
+					"parameters": {
+
+					},
+					"ports": [
+						{
+							"group_size": 0,
+							"name": "unnamed",
+							"type": "sdf3dc"
+						}
+					],
+					"type": "ios"
+				},
+				{
+					"name": "gen_parameters",
+					"node_position": {
+						"x": 1064.001099,
+						"y": 158.351929
+					},
+					"parameters": {
+
+					},
+					"type": "remote",
+					"widgets": [
+
+					]
+				}
+			],
+			"parameters": {
+
+			},
+			"shortdesc": "",
+			"type": "graph"
+		},
+		{
+			"name": "raymarching",
+			"node_position": {
+				"x": -192.38942,
+				"y": 34.820473
+			},
+			"parameters": {
+
+			},
+			"type": "raymarching"
+		},
+		{
+			"name": "invert",
+			"node_position": {
+				"x": 617.080627,
+				"y": 163.290466
+			},
+			"parameters": {
+
+			},
+			"type": "invert"
+		},
+		{
+			"name": "buffer",
+			"node_position": {
+				"x": 47.19059,
+				"y": -176.929565
+			},
+			"parameters": {
+				"lod": 0,
+				"size": 11
+			},
+			"seed_value": -46623,
+			"type": "buffer"
+		},
+		{
+			"name": "buffer_2",
+			"node_position": {
+				"x": 17.160587,
+				"y": -23.959564
+			},
+			"parameters": {
+				"lod": 0,
+				"size": 11
+			},
+			"type": "buffer"
+		},
+		{
+			"name": "buffer_3",
+			"node_position": {
+				"x": 17.16058,
+				"y": 78.890434
+			},
+			"parameters": {
+				"lod": 0,
+				"size": 11
+			},
+			"type": "buffer"
+		},
+		{
+			"name": "colorize",
+			"node_position": {
+				"x": 379.940582,
+				"y": -193.869553
+			},
+			"parameters": {
+				"gradient": {
+					"interpolation": 1,
+					"points": [
+						{
+							"a": 1,
+							"b": 0.214844,
+							"g": 0.214844,
+							"pos": 0,
+							"r": 0.214844
+						},
+						{
+							"a": 1,
+							"b": 0.200989,
+							"g": 0.200989,
+							"pos": 0.0299,
+							"r": 0.347656
+						},
+						{
+							"a": 1,
+							"b": 0.180267,
+							"g": 0.180267,
+							"pos": 0.187708,
+							"r": 0.699219
+						},
+						{
+							"a": 1,
+							"b": 0.211258,
+							"g": 0.761719,
+							"pos": 0.403654,
+							"r": 0.267164
+						},
+						{
+							"a": 1,
+							"b": 0.375732,
+							"g": 0.84375,
+							"pos": 0.777409,
+							"r": 0.807186
+						},
+						{
+							"a": 1,
+							"b": 0.910156,
+							"g": 0.131546,
+							"pos": 1,
+							"r": 0.26537
+						}
+					],
+					"type": "Gradient"
+				}
+			},
+			"type": "colorize"
+		},
+		{
+			"name": "tones_step",
+			"node_position": {
+				"x": 477.950592,
+				"y": -118.849533
+			},
+			"parameters": {
+				"invert": true,
+				"value": 0,
+				"width": 0
+			},
+			"type": "tones_step"
+		},
+		{
+			"name": "tones",
+			"node_position": {
+				"x": 525.140564,
+				"y": -380.209473
+			},
+			"parameters": {
+				"in_max": {
+					"a": 1,
+					"b": 0.094488,
+					"g": 0.094488,
+					"r": 0.094488,
+					"type": "Color"
+				},
+				"in_mid": {
+					"a": 0.5,
+					"b": 0.015748,
+					"g": 0.015748,
+					"r": 0.015748,
+					"type": "Color"
+				},
+				"in_min": {
+					"a": 0,
+					"b": 0,
+					"g": 0,
+					"r": 0,
+					"type": "Color"
+				},
+				"out_max": {
+					"a": 1,
+					"b": 0.527,
+					"g": 0.527,
+					"r": 0.527,
+					"type": "Color"
+				},
+				"out_min": {
+					"a": 0,
+					"b": 1,
+					"g": 1,
+					"r": 1,
+					"type": "Color"
+				}
+			},
+			"type": "tones"
+		},
+		{
+			"name": "sdf3d_translate_3_2",
+			"node_position": {
+				"x": -445.321655,
+				"y": -72.787735
+			},
+			"parameters": {
+				"x": 0,
+				"y": 0,
+				"z": 0.1
+			},
+			"type": "sdf3d_translate"
+		},
+		{
+			"name": "occlusion",
+			"node_position": {
+				"x": 589.365845,
+				"y": 18.660034
+			},
+			"parameters": {
+				"param0": 9,
+				"param2": 2
+			},
+			"type": "occlusion"
+		}
+	],
+	"parameters": {
+
+	},
+	"shortdesc": "",
+	"type": "graph"
+}
