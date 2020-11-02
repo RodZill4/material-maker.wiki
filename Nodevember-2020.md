@@ -2,6 +2,8 @@
 
 ## Day 1 - Cookie
 
+<details><summary>Click to expand!</summary>
+
 Pixelpoops ([Download material](/files/nodevember_2020/pixelpoops/01_cookie_pixelpoops.ptex))
 
 ![[/images/nodevember_2020/pixelpoops/01_cookie.png|width=250px]]
@@ -14,7 +16,11 @@ Wojtekpil ([Download material](/files/nodevember_2020/wojtekpil/01_cookie_wojtek
 
 [[/images/nodevember_2020/wojtekpil/01_cookie.png|width=250px]]
 
+</details>
+
 ## Day 2 - Candy
+
+<details><summary>Click to expand!</summary>
 
 RodZilla ([Download material](/files/nodevember_2020/rodzilla/02_candy_rodzilla.ptex))
 
@@ -23,5 +29,7 @@ RodZilla ([Download material](/files/nodevember_2020/rodzilla/02_candy_rodzilla.
 Wojtekpil ([Download material](/files/nodevember_2020/wojtekpil/02_candy_wojtekpil.ptex))
 
 [[/images/nodevember_2020/wojtekpil/02_candy.png|width=250px]]
+
+</details>
 
 ## Day 3 - Fruit
