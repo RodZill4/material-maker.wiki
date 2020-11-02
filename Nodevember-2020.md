@@ -4,15 +4,15 @@
 
 <details><summary>Click to expand!</summary>
 
-Pixelpoops ([Download material](../files/nodevember_2020/pixelpoops/01_cookie_pixelpoops.ptex))
+Pixelpoops ([Download material](https://github.com/RodZill4/material-maker/wiki/files/nodevember_2020/pixelpoops/01_cookie_pixelpoops.ptex))
 
 ![[/images/nodevember_2020/pixelpoops/01_cookie.png|width=250px]]
 
-RodZilla ([Download material](../files/nodevember_2020/rodzilla/01_cookie_rodzilla.ptex))
+RodZilla ([Download material](https://github.com/RodZill4/material-maker/wiki/files/nodevember_2020/rodzilla/01_cookie_rodzilla.ptex))
 
 [[/images/nodevember_2020/rodzilla/01_cookie.png|width=250px]]
 
-Wojtekpil ([Download material](../files/nodevember_2020/wojtekpil/01_cookie_wojtekpil.ptex))
+Wojtekpil ([Download material](https://github.com/RodZill4/material-maker/wiki/files/nodevember_2020/wojtekpil/01_cookie_wojtekpil.ptex))
 
 [[/images/nodevember_2020/wojtekpil/01_cookie.png|width=250px]]
 
@@ -22,11 +22,11 @@ Wojtekpil ([Download material](../files/nodevember_2020/wojtekpil/01_cookie_wojt
 
 <details><summary>Click to expand!</summary>
 
-RodZilla ([Download material](../files/nodevember_2020/rodzilla/02_candy_rodzilla.ptex))
+RodZilla ([Download material](https://github.com/RodZill4/material-maker/wiki/files/nodevember_2020/rodzilla/02_candy_rodzilla.ptex))
 
 [[/images/nodevember_2020/rodzilla/02_candy.png|width=250px]]
 
-Wojtekpil ([Download material](../files/nodevember_2020/wojtekpil/02_candy_wojtekpil.ptex))
+Wojtekpil ([Download material](https://github.com/RodZill4/material-maker/wiki/files/nodevember_2020/wojtekpil/02_candy_wojtekpil.ptex))
 
 [[/images/nodevember_2020/wojtekpil/02_candy.png|width=250px]]
 
